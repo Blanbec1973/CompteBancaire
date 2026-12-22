@@ -123,7 +123,8 @@ public class AccountLineService {
         entity.setPecBanque(dto.getPecBanque());
 
         AccountLineReadDTO result = toReadDto(accountLineRepository.save(entity));
-        log.info("EXIT updateFromDto: id={} updated", LogSanitizer.sanitize(id.toString()));
+        if (log.isInfoEnabled())
+            log.info("EXIT updateFromDto: id={} updated", LogSanitizer.sanitize(id.toString()));
         return result;
     }
 
@@ -158,7 +159,8 @@ public class AccountLineService {
         al.setPecBanque(datePointage);
 
         AccountLineReadDTO result = toReadDto(accountLineRepository.save(al));
-        log.info("EXIT pointer: id={}, pecBanque changed from {} to {}", LogSanitizer.sanitize(id.toString()), LogSanitizer.sanitize(previousValue.toString()), LogSanitizer.sanitize(datePointage.toString()));
+        if (log.isInfoEnabled())
+            log.info("EXIT pointer: id={}, pecBanque changed from {} to {}", LogSanitizer.sanitize(id.toString()), LogSanitizer.sanitize(previousValue.toString()), LogSanitizer.sanitize(datePointage.toString()));
         return result;
     }
 
@@ -191,12 +193,16 @@ public class AccountLineService {
             results.add(toReadDto(saved));
             created++;
 
-            log.debug("Generated entry: date={}, id={}", LogSanitizer.sanitize(date.toString()), LogSanitizer.sanitize(saved.getId().toString()));
+            if (log.isDebugEnabled()) {
+                log.debug("Generated entry: date={}, id={}", LogSanitizer.sanitize(date.toString()), LogSanitizer.sanitize(saved.getId().toString()));
+            }
             date = date.plusMonths(1);
         }
 
-        log.info("EXIT generateAnnual: created {} entries for year {}",
-                LogSanitizer.sanitize(String.valueOf(created)), LogSanitizer.sanitize(String.valueOf(year)));
+        if (log.isInfoEnabled()) {
+            log.info("EXIT generateAnnual: created {} entries for year {}",
+                    LogSanitizer.sanitize(String.valueOf(created)), LogSanitizer.sanitize(String.valueOf(year)));
+        }
 
         return results;
     }
