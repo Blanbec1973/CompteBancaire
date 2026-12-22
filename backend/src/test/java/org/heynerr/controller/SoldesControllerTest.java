@@ -8,11 +8,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.context.annotation.Bean;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Import;
-import org.mockito.Mockito;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -59,7 +59,7 @@ class SoldesControllerTest {
     static class TestConfig {
         @Bean
         SoldesService soldesService() {
-            return Mockito.mock(SoldesService.class);
+            return mock(SoldesService.class);
         }
     }
 }

@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -127,7 +128,7 @@ public class AccountLineService {
 
     @Transactional(readOnly = true)
     public List<AccountLineReadDTO> findNonPointed() {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(ZoneId.systemDefault());
         LocalDate limit = today.plusMonths(1).withDayOfMonth(15);
 
         return accountLineRepository.findNonPointedUntil(limit)

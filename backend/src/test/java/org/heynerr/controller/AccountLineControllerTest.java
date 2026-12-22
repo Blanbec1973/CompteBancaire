@@ -5,7 +5,6 @@ import org.heynerr.exception.TechnicalException;
 import org.heynerr.service.AccountLineService;
 import org.heynerr.service.SoldesService;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -16,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -64,8 +64,8 @@ class AccountLineControllerTest {
         }
         """;
 
-        Mockito.doThrow(new TechnicalException("DB down", new RuntimeException()))
-                .when(accountLineService).createFromDto(any());
+        when(accountLineService.createFromDto(any()))
+                .thenThrow(new TechnicalException("DB down", new RuntimeException()));
 
         mockMvc.perform(post("/api/accountLines")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -106,11 +106,11 @@ class AccountLineControllerTest {
     static class TestConfig {
         @Bean
         AccountLineService accountLineService() {
-            return Mockito.mock(AccountLineService.class);
+            return mock(AccountLineService.class);
         }
         @Bean
         SoldesService soldesService() {
-            return Mockito.mock(SoldesService.class);
+            return mock(SoldesService.class);
         }
     }
 }

@@ -39,7 +39,7 @@ public class SoldesService {
             long duration = System.currentTimeMillis() - startTime;
             log.info("EXIT getSoldePecBanque: solde={}, duration={}ms", result, duration);
             
-            if (result.equals(BigDecimal.ZERO)) {
+            if (result.compareTo(BigDecimal.ZERO) == 0) {
                 log.warn("ALERT getSoldePecBanque returned ZERO - check if DB has data");
             }
             

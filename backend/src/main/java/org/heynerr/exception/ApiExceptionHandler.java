@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -21,7 +22,7 @@ public class ApiExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(new ApiError(
-                        LocalDateTime.now(),
+                        LocalDateTime.now(ZoneId.systemDefault()),
                         HttpStatus.NOT_FOUND.value(),
                         "Not Found",
                         ex.getMessage(),
@@ -33,7 +34,7 @@ public class ApiExceptionHandler {
     public ResponseEntity<ApiError> handleTech(TechnicalException ex, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiError(
-                        LocalDateTime.now(),
+                        LocalDateTime.now(ZoneId.systemDefault()),
                         HttpStatus.INTERNAL_SERVER_ERROR.value(),
                         "Internal Server Error",
                         ex.getMessage(),
@@ -45,7 +46,7 @@ public class ApiExceptionHandler {
     public ResponseEntity<ApiError> handleGeneral(Exception ex, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiError(
-                        LocalDateTime.now(),
+                        LocalDateTime.now(ZoneId.systemDefault()),
                         HttpStatus.INTERNAL_SERVER_ERROR.value(),
                         "Internal Server Error",
                         "An unexpected error occurred",
@@ -58,7 +59,7 @@ public class ApiExceptionHandler {
         HttpStatus status = (HttpStatus) ex.getStatusCode();
         return ResponseEntity.status(status)
                 .body(new ApiError(
-                        LocalDateTime.now(),
+                        LocalDateTime.now(ZoneId.systemDefault()),
                         status.value(),
                         status.getReasonPhrase(),
                         ex.getReason(),
@@ -79,7 +80,7 @@ public class ApiExceptionHandler {
                 .collect(Collectors.joining(", "));
 
         ApiError error = new ApiError(
-                LocalDateTime.now(),
+                LocalDateTime.now(ZoneId.systemDefault()),
                 HttpStatus.BAD_REQUEST.value(),
                 HttpStatus.BAD_REQUEST.getReasonPhrase(),
                 details,
