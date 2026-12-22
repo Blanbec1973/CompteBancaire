@@ -10,7 +10,7 @@
     </springProfile>
 
     <springProfile name="prod">
-        <property name="LOG_DIR" value="/var/log/comptebancaire"/>
+        <property name="LOG_DIR" value="${LOG_DIR:-./logs}"/>
         <property name="LOG_LEVEL_ROOT" value="INFO"/>
         <property name="LOG_LEVEL_APP" value="INFO"/>
         <property name="LOG_LEVEL_SPRING" value="INFO"/>
