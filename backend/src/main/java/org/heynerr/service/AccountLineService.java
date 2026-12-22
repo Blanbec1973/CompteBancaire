@@ -37,10 +37,10 @@ public class AccountLineService {
     public AccountLine createFromDto(AccountLineDTO dto) {
         if (log.isInfoEnabled())
             log.info("ENTRY createFromDto: date={}, libelle={}, nature={}, montant={}",
-                    dto.getDate(),
+                    LogSanitizer.sanitize(dto.getDate().toString()),
                     LogSanitizer.sanitize(dto.getLibelle()),
                     LogSanitizer.sanitize(dto.getNatureCode()),
-                    dto.getMontant());
+                    LogSanitizer.sanitize(dto.getMontant().toString()));
         
 
         Nature nature = natureRepository.findById(dto.getNatureCode())
@@ -101,8 +101,9 @@ public class AccountLineService {
     @Transactional
     public AccountLineReadDTO updateFromDto(Long id, AccountLineDTO dto) {
         if (log.isInfoEnabled())
-            log.info("ENTRY updateFromDto: id={}, nature={}", id,
-                    dto.getNatureCode());
+            log.info("ENTRY updateFromDto: id={}, nature={}",
+                    LogSanitizer.sanitize(id.toString()),
+                    LogSanitizer.sanitize(dto.getNatureCode()));
 
         AccountLine entity = accountLineRepository.findById(id)
                 .orElseThrow(() ->
@@ -122,7 +123,7 @@ public class AccountLineService {
         entity.setPecBanque(dto.getPecBanque());
 
         AccountLineReadDTO result = toReadDto(accountLineRepository.save(entity));
-        log.info("EXIT updateFromDto: id={} updated", id);
+        log.info("EXIT updateFromDto: id={} updated", LogSanitizer.sanitize(id.toString()));
         return result;
     }
 
@@ -146,7 +147,7 @@ public class AccountLineService {
 
     @Transactional
     public AccountLineReadDTO pointer(Long id, LocalDate datePointage) {
-        log.debug("ENTRY pointer: id={}, datePointage={}", id, datePointage);
+        log.debug("ENTRY pointer: id={}, datePointage={}", LogSanitizer.sanitize(id.toString()), LogSanitizer.sanitize(datePointage.toString()));
 
         AccountLine al = accountLineRepository.findById(id)
                 .orElseThrow(() ->
@@ -157,7 +158,7 @@ public class AccountLineService {
         al.setPecBanque(datePointage);
 
         AccountLineReadDTO result = toReadDto(accountLineRepository.save(al));
-        log.info("EXIT pointer: id={}, pecBanque changed from {} to {}", id, previousValue, datePointage);
+        log.info("EXIT pointer: id={}, pecBanque changed from {} to {}", LogSanitizer.sanitize(id.toString()), LogSanitizer.sanitize(previousValue.toString()), LogSanitizer.sanitize(datePointage.toString()));
         return result;
     }
 
@@ -165,8 +166,8 @@ public class AccountLineService {
     @Transactional
     public List<AccountLineReadDTO> generateAnnual(GenerationDTO dto) {
         if (log.isInfoEnabled())
-            log.info("ENTRY generateAnnual: startDate={}, nature={}", dto.date(),
-                    dto.natureCode());
+            log.info("ENTRY generateAnnual: startDate={}, nature={}", LogSanitizer.sanitize(dto.date().toString()),
+                    LogSanitizer.sanitize(dto.natureCode()));
         
         LocalDate date = dto.date();
         int year = date.getYear();
@@ -190,11 +191,12 @@ public class AccountLineService {
             results.add(toReadDto(saved));
             created++;
 
-            log.debug("Generated entry: date={}, id={}", date, saved.getId());
+            log.debug("Generated entry: date={}, id={}", LogSanitizer.sanitize(date.toString()), LogSanitizer.sanitize(saved.getId().toString()));
             date = date.plusMonths(1);
         }
 
-        log.info("EXIT generateAnnual: created {} entries for year {}", created, year);
+        log.info("EXIT generateAnnual: created {} entries for year {}",
+                LogSanitizer.sanitize(String.valueOf(created)), LogSanitizer.sanitize(String.valueOf(year)));
 
         return results;
     }
