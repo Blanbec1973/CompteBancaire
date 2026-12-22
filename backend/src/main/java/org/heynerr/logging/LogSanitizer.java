@@ -10,6 +10,15 @@ public final class LogSanitizer {
         if (value == null) {
             return null;
         }
-        return value.replaceAll("[\\n\\r]", "_");
+        return value.codePoints()
+                .map(cp -> Character.isISOControl(cp)
+                        || Character.getType(cp) == Character.LINE_SEPARATOR
+                        || Character.getType(cp) == Character.PARAGRAPH_SEPARATOR
+                        ? '_'
+                        : cp)
+                .collect(StringBuilder::new,
+                        StringBuilder::appendCodePoint,
+                        StringBuilder::append)
+                .toString();
     }
 }
