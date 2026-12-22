@@ -148,7 +148,8 @@ public class AccountLineService {
 
     @Transactional
     public AccountLineReadDTO pointer(Long id, LocalDate datePointage) {
-        log.debug("ENTRY pointer: id={}, datePointage={}", LogSanitizer.sanitize(id.toString()), LogSanitizer.sanitize(datePointage.toString()));
+        if (log.isDebugEnabled())
+            log.debug("ENTRY pointer: id={}, datePointage={}", LogSanitizer.sanitize(id.toString()), LogSanitizer.sanitize(datePointage.toString()));
 
         AccountLine al = accountLineRepository.findById(id)
                 .orElseThrow(() ->
